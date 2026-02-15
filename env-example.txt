@@ -1,0 +1,29 @@
+# Funding Rate Aggregator Configuration
+# Copy this file to .env and adjust values for your environment
+
+# NATS Configuration
+# Comma-separated list of NATS server URLs
+NATS_URLS=nats://localhost:4222
+
+# Stream Configuration
+# Subject pattern to subscribe to funding rate streams
+STREAM_SUBJECT_PATTERN=funding.*.*.rate
+
+# Durable consumer name (bind to existing consumer)
+CONSUMER_NAME=funding-aggregator
+# Stream name where the consumer was created
+CONSUMER_STREAM=funding-rates
+
+# KV Store Configuration
+# Name of the NATS KV bucket for storing aggregated funding rate data
+KV_BUCKET_NAME=funding-rate-aggregates
+
+# HTTP Server Configuration (for Kubernetes health checks)
+# Port for health check HTTP server
+HTTP_PORT=8080
+
+# HTTP server read timeout
+HTTP_READ_TIMEOUT=10s
+
+# HTTP server write timeout
+HTTP_WRITE_TIMEOUT=10s
